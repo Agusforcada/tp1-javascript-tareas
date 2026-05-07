@@ -1,15 +1,12 @@
-// 1. Captura de elementos del DOM
 const taskForm = document.querySelector('#task-form');
 const taskInput = document.querySelector('#task-input');
 const taskList = document.querySelector('#task-list');
 const userSearchInput = document.querySelector('#user-search-input');
 const userSearchResults = document.querySelector('#user-search-results');
 
-// 2. Inicialización
 let tasks = JSON.parse(localStorage.getItem('misTareas')) || [];
 let usersFromAPI = [];
 
-// Traer usuarios de la API ni bien carga la página
 async function fetchUsers() {
     try {
         const response = await fetch('https://jsonplaceholder.typicode.com/users');
@@ -20,7 +17,6 @@ async function fetchUsers() {
 }
 fetchUsers();
 
-// 3. Lógica del Buscador
 userSearchInput.addEventListener('input', (e) => {
     const searchTerm = e.target.value.toLowerCase().trim();
     userSearchResults.innerHTML = '';
@@ -43,11 +39,9 @@ userSearchInput.addEventListener('input', (e) => {
     });
 });
 
-// 4. Lógica de Tareas
 taskForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const taskText = taskInput.value.trim();
-    // Tomamos el valor del buscador como responsable (o 'Sin asignar')
     const responsable = userSearchInput.value.trim() || 'Sin asignar';
 
     if (taskText === '') return;
@@ -61,13 +55,13 @@ taskForm.addEventListener('submit', (e) => {
     const newTask = {
         id: Date.now(),
         texto: taskText,
-        responsable: responsable, // Vinculamos el usuario
+        responsable: responsable, 
         completada: false
     };
 
     tasks.push(newTask);
     taskInput.value = '';
-    userSearchInput.value = ''; // Limpiamos también el buscador
+    userSearchInput.value = ''; 
     actualizarYRenderizar();
 });
 
@@ -95,7 +89,6 @@ function renderTasks() {
         });
 
         const spanText = document.createElement('span');
-        // Mostramos la tarea y entre paréntesis el responsable
         spanText.innerHTML = `<strong>${task.texto}</strong> <small class="text-muted ml-2">(${task.responsable})</small>`;
         if (task.completada) spanText.style.textDecoration = 'line-through';
 
